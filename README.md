@@ -1,11 +1,13 @@
 # Espresso ☕
 
-A tiny menu-bar app for macOS that keeps your Mac awake — a personal
-[Amphetamine](https://apps.apple.com/app/amphetamine/id937984704) clone.
+A [Amphetamine](https://apps.apple.com/app/amphetamine/id937984704) clone.
+
 
 Click the coffee cup in the menu bar to run `caffeinate -imdsu` (no idle
 sleep, no disk sleep, no display sleep, no system sleep + simulated user
-activity). Click it again to stop and let your Mac sleep normally.
+activity).
+
+![screenshot preview](assets/2026-11-23_09-19.png)
 
 ## Usage
 
@@ -47,7 +49,7 @@ and installs a LaunchAgent so Espresso starts automatically when you log in.
 The app lives as an `NSStatusItem` (menu bar icon, no Dock icon). Toggling it
 spawns `/usr/bin/caffeinate -imdsu` as a child process; toggling again sends
 SIGTERM to that process. If Espresso itself is quit or killed, it stops the
-child too, so your Mac is never left stuck awake.
+child process.
 
 ## Requirements
 
