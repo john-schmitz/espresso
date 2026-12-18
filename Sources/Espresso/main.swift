@@ -91,7 +91,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/caffeinate")
-        process.arguments = ["-imdsu"]
+        // -w: caffeinate exits with this process, even when SIGKILL skips cleanup.
+        process.arguments = ["-imdsu", "-w", String(getpid())]
         process.terminationHandler = { [weak self] terminatedProcess in
             DispatchQueue.main.async {
                 guard let self, self.caffeinateProcess === terminatedProcess else { return }
